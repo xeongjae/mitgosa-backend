@@ -40,21 +40,7 @@ npm run test:e2e
 
 ## Git 원격
 
-이 프로젝트는 [github.com/xeongjae/mitgosa-backend](https://github.com/xeongjae/mitgosa-backend)에 연결한다.
-
-```bash
-cd /path/to/mitgosa-backend
-git init -b main   # 아직이면
-git remote add origin https://github.com/xeongjae/mitgosa-backend.git
-# GitHub에 이미 README만 있는 초기 커밋이 있으면
-git fetch origin
-git pull origin main --allow-unrelated-histories
-# README.md 충돌이면 내용 본문을 맞춘 뒤
-git add -A
-git status
-git commit -m "chore: connect local backend to origin"
-git push -u origin main
-```
+저장소: [github.com/xeongjae/mitgosa-backend](https://github.com/xeongjae/mitgosa-backend)
 
 ## 기존 프로젝트와의 관계
 
