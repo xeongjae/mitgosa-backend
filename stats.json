@@ -1,0 +1,17 @@
+{
+  "totalVisitors": 12,
+  "totalAnalysis": 9,
+  "dailyStats": {
+    "2026-04-27": {
+      "visitors": 9,
+      "analysis": 8
+    },
+    "2026-04-28": {
+      "visitors": 3,
+      "analysis": 1
+    }
+  },
+  "visitedIPs": {
+    "::1": "2026-04-28T04:06:16.587Z"
+  }
+}

@@ -2,13 +2,22 @@ import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 
+const DEFAULT_CORS_ORIGINS = ['http://localhost:3000'];
+
+function getCorsOrigins(): string[] {
+  const extra = process.env.CORS_ORIGINS?.split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return [...new Set([...(extra ?? []), ...DEFAULT_CORS_ORIGINS])];
+}
+
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   app.set('trust proxy', true);
 
   app.enableCors({
-    origin: ['http://localhost:3000', 'https://mitgosa.vercel.app'],
+    origin: getCorsOrigins(),
     credentials: true,
   });
 

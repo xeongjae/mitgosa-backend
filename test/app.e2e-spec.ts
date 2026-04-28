@@ -23,16 +23,8 @@ describe('App (e2e)', () => {
     await app.init();
   });
 
-  it('GET /api/stats — 200 & 집계 필드', () => {
-    return request(app.getHttpServer())
-      .get('/api/stats')
-      .expect(200)
-      .expect((res) => {
-        expect(res.body).toHaveProperty('totalVisitors');
-        expect(res.body).toHaveProperty('totalAnalysis');
-        expect(res.body).toHaveProperty('todayVisitors');
-        expect(res.body).toHaveProperty('todayAnalysis');
-      });
+  it('HTTP 서버 응답(스모크)', () => {
+    return request(app.getHttpServer()).get('/_e2e_no_such_route').expect(404);
   });
 
   afterEach(async () => {

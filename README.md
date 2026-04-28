@@ -14,9 +14,9 @@ Express 기반 `mitgosa-server`(리뷰 크롤링 + Gemini 분석) 로직을 **Ne
 | 메서드 | 경로 | 설명 |
 |--------|------|------|
 | POST | `/api/analyze` | `{ "url": "..." }` — 기존과 동일 JSON |
-| GET | `/api/stats` | 방문·분석 집계 |
+| GET | `/api/recent-analyses?limit=10` | 서비스 전역 최근 분석 목록(최신순). DB에는 최대 **20건**만 유지. `limit` 기본 10, 최대 20 |
 
-CORS: `http://localhost:3000`, `https://mitgosa.vercel.app`  
+CORS: 기본 `http://localhost:3000` + 환경변수 `CORS_ORIGINS`(쉼표 구분, 2.0 프론트 배포 URL 등)  
 포트: `PORT` 또는 기본 **8000**
 
 ## 로컬 실행
@@ -45,4 +45,4 @@ npm run test:e2e
 ## 기존 프로젝트와의 관계
 
 - 레거시: `Desktop/믿고사 서버/mitgosa-server` (Express 단일 파일 + `src/crawlers`, `src/analyzers`)
-- 신규: 본 폴더에서 Nest 모듈 구조로 이관했으며, 통계 파일은 실행 디렉터리의 `stats.json`을 사용합니다(기존과 동일).
+- 신규: 본 폴더에서 Nest 모듈 구조로 이관했습니다.

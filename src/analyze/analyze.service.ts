@@ -5,7 +5,7 @@ import { crawlMusinsa } from '../crawl/musinsa';
 import { detectPlatform } from '../crawl/platform';
 import { crawlTwentyNine } from '../crawl/twentynine';
 import { crawlZigzag } from '../crawl/zigzag';
-import { StatsService } from '../stats/stats.service';
+import { RecentAnalysisService } from '../recent-analysis/recent-analysis.service';
 
 export interface AnalyzeHttpResult {
   status: number;
@@ -16,7 +16,7 @@ export interface AnalyzeHttpResult {
 export class AnalyzeService {
   constructor(
     private readonly geminiAnalyzer: GeminiAnalyzerService,
-    private readonly statsService: StatsService,
+    private readonly recentAnalysisService: RecentAnalysisService,
   ) {}
 
   async analyze(url: string | undefined): Promise<AnalyzeHttpResult> {
@@ -64,7 +64,7 @@ export class AnalyzeService {
     if (!crawlResult.reviews || crawlResult.reviews.length === 0) {
       return {
         status: 404,
-        body: { error: '분석할 리뷰 데이터가 없습니다.' },
+        body: { error: '분석할 리뷰가 없습니다.' },
       };
     }
 
@@ -86,17 +86,19 @@ export class AnalyzeService {
       };
     }
 
-    this.statsService.recordAnalysis();
+    const body: Record<string, unknown> = {
+      success: true,
+      product: crawlResult.product,
+      reviews: crawlResult.reviews,
+      data: analysisResult.data,
+      platform,
+    };
+
+    await this.recentAnalysisService.saveAfterSuccess(url, body);
 
     return {
       status: 200,
-      body: {
-        success: true,
-        product: crawlResult.product,
-        reviews: crawlResult.reviews,
-        data: analysisResult.data,
-        platform,
-      },
+      body,
     };
   }
 }

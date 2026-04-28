@@ -17,3 +17,14 @@ model User {
 
   @@map("users")
 }
+
+/// 서비스 전역 최근 분석 (최대 20건, 누가 검색했는지 구분 없음)
+model RecentAnalysis {
+  id        String   @id @default(cuid())
+  sourceUrl String   @map("source_url")
+  payload   Json
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt(sort: Desc)])
+  @@map("recent_analyses")
+}
